@@ -5,11 +5,11 @@
 }:
 let
   pname = "grok-bot";
-  version = "1.1.0";
+  version = "1.2.3";
 
   src = fetchurl {
-    url = "https://downloads.cursor.com/grokbot/stable/83d46d618ef4c12afa17edd8e3c29d6caf046d17/linux/x64/Grok_Bot_${version}.AppImage";
-    hash = "sha256-1w5UaS045tFt3x3Rf7zAeokuzMiQ4KWu38Ow4T5thx0=";
+    url = "https://downloads.cursor.com/grokbot/stable/a5927fa2ba82336a29f9343babd28b4c903abbb2/linux/x64/Grok_Bot_${version}.AppImage";
+    hash = "sha256-XgG0HTXYigmabcHi5V8VVHP4HZCdjV8Yx6HSghkScPA=";
   };
 
   contents = appimageTools.extractType2 {
