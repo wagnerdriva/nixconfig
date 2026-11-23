@@ -65,7 +65,7 @@ let
 
   updater = pkgs.writeShellApplication {
     name = "grok-bot-autoupdate";
-    runtimeInputs = with pkgs; [ coreutils util-linux config.nix.package libnotify ];
+    runtimeInputs = with pkgs; [ coreutils util-linux gnused git openssh gh config.nix.package libnotify ];
     text = ''
       user=${lib.escapeShellArg primaryUser}
       file=${lib.escapeShellArg pkgFile}
@@ -93,6 +93,15 @@ let
       fi
       as_user rm -f "$backup"
       echo "Grok Bot updated; system switched to $out"
+
+      # Record the bump in git so the repo does not stay dirty. Push is best effort.
+      version=$(sed -nE 's/^[[:space:]]*version = "([^"]+)";.*/\1/p' "$file" | head -n1)
+      user_git() { as_user env HOME="/home/$user" git -C ${lib.escapeShellArg repo} "$@"; }
+      if user_git commit -q -m "Update Grok Bot to $version" -- "$file"; then
+        user_git push -q || echo "git push failed; commit kept locally" >&2
+      else
+        echo "git commit failed; $file left modified" >&2
+      fi
 
       uid=$(id -u "$user")
       if [ -S "/run/user/$uid/bus" ]; then
