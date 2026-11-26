@@ -6,11 +6,11 @@
 }:
 let
   pname = "rakazo";
-  version = "0.15.0";
+  version = "0.16.0";
 
   src = fetchurl {
     url = "https://github.com/elie222/rakazo/releases/download/v${version}/Rakazo-${version}.AppImage";
-    hash = "sha256-NaZNx0BdKC6RYZCo7jLBPC4y//MDoDdH35bXJ4GzwQc=";
+    hash = "sha256-RSdlRhKUXeJw3MdwwqwTCSqJQ2k8u2jHiid/4LYCLnQ=";
   };
 
   contents = appimageTools.extractType2 {
