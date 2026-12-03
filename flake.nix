@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
+    # Only for NetBird, whose client and Wails UI trail upstream on the stable
+    # channel (see modules/nixos/netbird.nix).
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     ai-memory.url = "github:akitaonrails/ai-memory";
 
     herdr.url = "github:herdrdev/herdr";
@@ -39,7 +43,7 @@
 
   };
 
-  outputs = { nixpkgs, home-manager, disko, niri-flake, ai-memory, dms, herdr, query-on, meetings-desk, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, disko, niri-flake, ai-memory, dms, herdr, query-on, meetings-desk, ... }:
     let
       system = "x86_64-linux";
       primaryUser = "wagner";
@@ -53,7 +57,7 @@
       mkConfiguration = { host, hostName, agentProfile ? hostName, minimalAgentSetup ? false }:
         nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit primaryUser hostName minimalAgentSetup; };
+          specialArgs = { inherit primaryUser hostName minimalAgentSetup nixpkgs-unstable; };
 
           modules = [
             host
