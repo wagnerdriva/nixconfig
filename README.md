@@ -155,6 +155,11 @@ o serviço `home-manager-wagner` reaplica a configuração antiga e pode remover
 os atalhos novos. Depois do `switch`, feche e reabra o Grok Bot para executar
 o novo binário.
 
+O Rakazo também é instalado no Zenbook como aplicativo, com ícone no menu e
+comando `rakazo`. Para atualizar, altere `version` e `hash` em
+[`packages/rakazo.nix`](packages/rakazo.nix) e aplique o sistema. O pacote pode
+ser compilado separadamente com `nix build .#rakazo`.
+
 Para atualizar o Pi, altere `version` e `hash` em
 [`packages/pi.nix`](packages/pi.nix), usando o hash SRI do asset
 `pi-linux-x64.tar.gz` da release desejada. Depois valide e aplique:
@@ -216,8 +221,7 @@ nvidia-offload programa
 
 ## Primeiros atalhos do Niri
 
-O `Mod` do Niri é a tecla `Super` (Windows). As teclas `Alt` permanecem em suas
-funções normais.
+O `Mod` do Niri é a tecla `Alt`.
 
 - `Mod+Enter`: terminal;
 - `Mod+R`: buscar aplicativo;
@@ -234,7 +238,7 @@ funções normais.
 - `Mod+L`: bloquear a sessão;
 - `Mod+Shift+/`: mostrar todos os atalhos.
 
-O teclado mantém `Esc`, `Caps Lock` e `Alt` em suas funções normais.
+O teclado mantém `Esc` e `Caps Lock` em suas funções normais.
 `´` + `c` produz `ç` (e `´` + `C` produz `Ç`).
 
 ## Herdr no servidor-principal

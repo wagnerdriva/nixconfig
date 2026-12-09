@@ -5,11 +5,11 @@
 }:
 let
   pname = "grok-bot";
-  version = "0.71.2";
+  version = "1.3.0";
 
   src = fetchurl {
-    url = "https://downloads.cursor.com/grokbot/stable/92808c0ad869b2e3725dbc3b8fa2fcc991687502/linux/x64/Grok_Bot_${version}.AppImage";
-    hash = "sha256-a8SI+sg9tWbojxx1BzkBLbceGPS8Z+af6Tz/M0nZH+g=";
+    url = "https://downloads.cursor.com/grokbot/stable/bfb372966cec77c6ec2750957965f2a2268da17d/linux/x64/Grok_Bot_${version}.AppImage";
+    hash = "sha256-XXL/SBLjND6wBTk626akzY5Qgjm1giLWkZzgQmeYNeY=";
   };
 
   contents = appimageTools.extractType2 {
@@ -21,8 +21,8 @@ appimageTools.wrapType2 {
 
   extraInstallCommands = ''
     install -Dm444 ${contents}/grok-bot.desktop $out/share/applications/grok-bot.desktop
-    substituteInPlace $out/share/applications/grok-bot.desktop \
-      --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=$out/bin/grok-bot --no-sandbox %U"
+    sed -i "s|^Exec=AppRun|Exec=$out/bin/grok-bot|" $out/share/applications/grok-bot.desktop
+    grep -q "^Exec=$out/bin/grok-bot" $out/share/applications/grok-bot.desktop
     install -Dm444 \
       ${contents}/resources/icon.png \
       $out/share/icons/hicolor/1024x1024/apps/grok-bot.png

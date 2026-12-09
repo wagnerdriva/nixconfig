@@ -54,7 +54,7 @@
         src = meetings-desk;
       };
 
-      mkConfiguration = { host, hostName, agentProfile ? hostName, minimalAgentSetup ? false }:
+      mkConfiguration = { host, hostName, agentProfile ? hostName, minimalAgentSetup ? false, extraModules ? [ ] }:
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit primaryUser hostName minimalAgentSetup nixpkgs-unstable; };
@@ -87,7 +87,7 @@
                 };
               };
             }
-          ];
+          ] ++ extraModules;
         };
     in {
       nixosConfigurations = {
@@ -98,6 +98,7 @@
         zenbook = mkConfiguration {
           host = ./hosts/zenbook;
           hostName = "zenbook";
+          extraModules = [ ./modules/nixos/grok-bot-autoupdate.nix ];
         };
         ryzen = mkConfiguration {
           host = ./hosts/ryzen;
@@ -115,6 +116,7 @@
       packages.${system} = {
         disko = disko.packages.${system}.disko;
         meetings-desk = meetingsDeskPackage;
+        rakazo = (import nixpkgs { inherit system; }).callPackage ./packages/rakazo.nix { };
       };
     };
 }
