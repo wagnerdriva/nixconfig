@@ -2,15 +2,15 @@
 
 # Track the official native release independently of the pinned NixOS channel,
 # while keeping Nixpkgs' runtime dependencies, sandbox helpers and version check.
-# Checksums: https://downloads.claude.ai/claude-code-releases/2.1.304/manifest.json
+# Checksums: https://downloads.claude.ai/claude-code-releases/2.1.340/manifest.json
 claude-code.override {
   manifest = {
-    version = "2.1.304";
+    version = "2.1.340";
     platforms = {
-      linux-x64.checksum = "ea0f135784631619a7a409d07322ecec964f9cc4fd377508ed1ba3f141f27912";
-      linux-arm64.checksum = "c487117526509ab6d2ee6013e14f181faf68d6d6afe6bb0d4b2b4a9feca5ecb3";
-      darwin-x64.checksum = "f2ae409b46b1bdc1dec7afa12c6a094ff64e7d4ca272ca09f69dd0080c846703";
-      darwin-arm64.checksum = "b9ac5374839f14abf3f1f45610637c332b5daee5ce0d1634726cef87aab78e6a";
+      linux-x64.checksum = "cbb5466c580f0d0dbff671571eba215867736d43af8e7b894446fd4393aac5b4";
+      linux-arm64.checksum = "1b4d58966e975d11ad2c7d93ff9bb534d827ebe6ea0e14567089e45804a8fb2a";
+      darwin-x64.checksum = "1f8059727bce5863fa1d7119081cb21389cf46890afbb22b33080a97926c03ce";
+      darwin-arm64.checksum = "20acc3551e32efebaca0a3baba9902a3215545fe0b50fa692de593b3fb31b91f";
     };
   };
 }

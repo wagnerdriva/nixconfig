@@ -5,7 +5,8 @@ let
 
   codexVersion = "0.162.1";
   enablePi = agentProfile != "ryzen";
-  # servidor-principal uses Claude Code directly with Anthropic. OpenCode
+  # servidor-principal is the ai-server: its Claude Code keeps the defaults
+  # and reaches the proxy from settings.json (see claudeSettings). OpenCode
   # keeps the Driva proxy, and Codex stays on the other hosts.
   enableCodex = hostName != "servidor-principal";
   useClaudeProxy = hostName != "servidor-principal";
@@ -398,59 +399,17 @@ in
     source = herdrPiExtension;
   };
 
-  home.file.".claude/themes/nord.json" = { text = builtins.toJSON {
-    name = "Nord";
-    base = "dark";
-    overrides = {
-      claude = "#88c0d0";
-      claudeShimmer = "#8fbcbb";
-      inverseText = "#2e3440";
-      inactive = "#616e88";
-      inactiveShimmer = "#81a1c1";
-      subtle = "#4c566a";
-      suggestion = "#81a1c1";
-      permission = "#ebcb8b";
-      permissionShimmer = "#d08770";
-      remember = "#b48ead";
-      success = "#a3be8c";
-      error = "#bf616a";
-      warning = "#ebcb8b";
-      warningShimmer = "#d08770";
-      merged = "#b48ead";
-      promptBorder = "#88c0d0";
-      promptBorderShimmer = "#8fbcbb";
-      planMode = "#81a1c1";
-      autoAccept = "#a3be8c";
-      bashBorder = "#d08770";
-      ide = "#5e81ac";
-      fastMode = "#b48ead";
-      fastModeShimmer = "#d8dee9";
-      effortUltra = "#88c0d0";
-      diffAdded = "#3b4f3d";
-      diffRemoved = "#4f3b42";
-      diffAddedDimmed = "#2f3e31";
-      diffRemovedDimmed = "#3f3035";
-      diffAddedWord = "#a3be8c";
-      diffRemovedWord = "#bf616a";
-      userMessageBackground = "#3b4252";
-      userMessageBackgroundHover = "#434c5e";
-      bashMessageBackgroundColor = "#2e3440";
-      memoryBackgroundColor = "#3b4252";
-      selectionBg = "#4c566a";
-      rate_limit_fill = "#88c0d0";
-      rate_limit_empty = "#4c566a";
-      briefLabelYou = "#8fbcbb";
-      briefLabelClaude = "#88c0d0";
-    };
-  }; };
-
-  # Merge the theme preference into Claude Code's mutable settings file without
-  # replacing any API, permission, or hook data.
-  home.activation.claudeTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${pkgs.python3}/bin/python - "${config.home.homeDirectory}/.claude/settings.json" <<'PY'
+  # Clean up Claude Code's mutable settings file without replacing any
+  # permission, hook, or model data. On servidor-principal it also points
+  # Claude Code at the ai-server proxy, so it works outside a Fish shell too.
+  home.activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.python3}/bin/python - "${config.home.homeDirectory}/.claude/settings.json" \
+      "${lib.optionalString (!useClaudeProxy) drivaProxyUrl}" \
+      "${config.home.homeDirectory}/.config/driva/proxy-key" <<'PY'
     import json, os, pathlib, shutil, tempfile, sys
 
     path = pathlib.Path(sys.argv[1])
+    proxy_url, key_file = sys.argv[2], pathlib.Path(sys.argv[3])
     original = path.read_text() if path.exists() else ""
     try:
         document = json.loads(original) if original else {}
@@ -464,7 +423,18 @@ in
         # this legacy environment override makes it win over the current
         # session and produces a misleading startup warning.
         environment.pop("CLAUDE_CODE_EFFORT_LEVEL", None)
-    document["theme"] = "custom:nord"
+    if proxy_url:
+        # The key is copied privately to this machine and never enters Git or
+        # the Nix store. Claude's own model aliases are left untouched.
+        if not isinstance(environment, dict):
+            environment = document["env"] = {}
+        environment["ANTHROPIC_BASE_URL"] = proxy_url
+        if key_file.is_file():
+            environment["ANTHROPIC_AUTH_TOKEN"] = key_file.read_text().strip()
+    # The managed Nord theme was dropped in favour of Claude Code's default
+    # look. Only clear that old value, so a theme picked in /config stays.
+    if document.get("theme") == "custom:nord":
+        del document["theme"]
     updated = json.dumps(document, indent=2, ensure_ascii=False) + "\n"
     if updated != original:
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -80,16 +80,19 @@ versão empacotada como reserva, usada antes da primeira atualização local.
 Depois de alterar este wrapper, aplique a configuração do host uma vez com
 `sudo nixos-rebuild switch --flake ~/nixos-config#ryzen`.
 Para Claude Code, há também os aliases `claude-max`, `claude-codex` e
-`claude-glm`. O tema Nord desses clientes é persistido pelo Home Manager.
-O pacote Nix do Claude Code está fixado em **2.1.304**, independentemente da
+`claude-glm`. O tema Nord do Codex é persistido pelo Home Manager; o Claude
+Code usa o tema padrão (troque em `/config`, se quiser).
+O pacote Nix do Claude Code está fixado em **2.1.340**, independentemente da
 versão do canal NixOS. Para atualizar, consulte
 `https://downloads.claude.ai/claude-code-releases/latest` e ajuste a versão e
 os checksums do `manifest.json` oficial em `packages/claude-code.nix`.
 Depois aplique a configuração do host: o pacote no Nix Store não se autoatualiza.
-No `servidor-principal`, Claude Code (`claude`) acessa a Anthropic diretamente,
-sem o proxy Driva, sua chave ou seus aliases de modelos. Abra `claude` e use
-`/login` para autenticar sua conta. O Fish também limpa overrides antigos do
-proxy herdados pela sessão. OpenCode continua no proxy e Codex desabilitado;
+No `servidor-principal`, que é o próprio ai-server, Claude Code (`claude`) usa
+o proxy Driva com as configurações padrão, sem tema nem aliases de modelos. A
+ativação do Home Manager grava `ANTHROPIC_BASE_URL` e a chave de
+`~/.config/driva/proxy-key` no `env` de `~/.claude/settings.json`, então ele
+funciona também fora do Fish. O Fish limpa overrides antigos do proxy herdados
+pela sessão. OpenCode continua no proxy e Codex desabilitado;
 o uso de proxy nos outros hosts é preservado.
 
 O Pi (`pi`) também abre usando o proxy da Driva e é instalado nos dois hosts.
