@@ -22,9 +22,7 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID/RhmwFjFWJcU+NRx7dfMFN5lFp3kR1BD5jQ5bMG2Dv migracao-live-20261008"
   ];
 
-  nix.gc.automatic = lib.mkForce false;
+  # Keep off: weekly `docker system prune --all` would delete the stopped Rakazo
+  # bot computers (rakazo.managed=true containers) along with their state.
   virtualisation.docker.autoPrune.enable = lib.mkForce false;
-  services.snapper.configs.home.TIMELINE_CLEANUP = lib.mkForce false;
-  services.snapper.configs.home.NUMBER_CLEANUP = lib.mkForce false;
-  systemd.timers.snapper-cleanup.enable = lib.mkForce false;
 }
