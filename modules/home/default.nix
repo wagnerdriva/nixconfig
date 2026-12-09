@@ -2,6 +2,7 @@
 let
   grokBotPackage = pkgs.callPackage ../../packages/grok-bot.nix { };
   rakazoPackage = pkgs.callPackage ../../packages/rakazo.nix { };
+  herdrAppPackage = pkgs.callPackage ../../packages/herdr-app.nix { };
 in
 {
   imports = lib.optionals (!minimalAgentSetup) [
@@ -73,6 +74,7 @@ in
       zed-editor
     ] ++ lib.optionals (hostName == "zenbook") [
       grokBotPackage
+      herdrAppPackage
       rakazoPackage
       meetingsDeskPackage
     ];

@@ -258,3 +258,23 @@ declarativa.
   `herdr agent read opencode`.
 - O serviço não reinicia no switch, porque isso mataria os panes. Para pegar
   uma versão nova: `systemctl --user restart herdr`.
+
+## Herdr app
+
+O zenbook tem o app gráfico do Herdr (`herdr-app`, `packages/herdr-app.nix`),
+que fica separado da TUI: os terminais dele rodam no herdr-core (`hc`,
+`packages/herdr-core.nix`), não no servidor `herdr`. O herdr-core vai para
+todos os hosts, porque cada máquina que o app acessa precisa do seu. Ele
+sobe como unidade do systemd do usuário e, com linger, segue rodando depois
+do logout.
+
+- Outra máquina: no app, em Settings > Machines (ou `hc machine add
+  wagner@servidor-principal`). O app encontra o herdr-core do Nix por SSH.
+- Os dois pacotes vêm fixados em versão e hash. As atualizações automáticas
+  do app ficam desligadas (`HERDR_APP_NO_UPDATE`), e o herdr-core do Nix não
+  é trocado nem pelo app nem por `hc update`. Para atualizar, troque `version`
+  e `hash` nos dois arquivos (as versões estão em
+  `https://releases.herdr.dev/app/latest.json` e
+  `https://releases.herdr.dev/core/latest.json`) e aplique o rebuild nas
+  máquinas. Depois do switch, `hc server restart` sobe o core na nova versão
+  sem matar os terminais.

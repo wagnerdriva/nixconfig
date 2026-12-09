@@ -499,6 +499,9 @@ in
     gh
 
     herdrPackage
+    # herdr-core (`hc`) runs the Herdr desktop app's terminals, locally and on
+    # machines added in the app over SSH (packages/herdr-app.nix).
+    (callPackage ../../packages/herdr-core.nix { })
 
     # firstmate (~/firstmate) refuses to dispatch without these. Its own
     # installers use brew, npm -g and curl | sh, none of which fit NixOS.

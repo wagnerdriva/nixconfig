@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, primaryUser, ... }: {
   imports = [
     ./hardware.nix
     ./disko.nix
@@ -21,6 +21,10 @@
     extraSetFlags = [ "--netfilter-mode=off" ];
   };
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+  # herdr-core (packages/herdr-core.nix) keeps agents running after logout;
+  # it enables linger on first start, so declare it here instead.
+  users.users.${primaryUser}.linger = true;
 
   boot.loader.timeout = 3;
 
