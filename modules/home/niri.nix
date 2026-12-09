@@ -32,7 +32,8 @@ in {
     }.${hostName} or { };
 
     input = {
-      mod-key = "Alt";
+      # Only the Zenbook moves Mod to Alt; the other hosts keep niri's Super.
+      mod-key = { zenbook = "Alt"; }.${hostName} or null;
       power-key-handling.enable = false;
       focus-follows-mouse.enable = false;
       mouse.accel-speed = 0.15;

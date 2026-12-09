@@ -224,7 +224,7 @@ nvidia-offload programa
 
 ## Primeiros atalhos do Niri
 
-O `Mod` do Niri é a tecla `Alt`.
+O `Mod` do Niri é a tecla `Alt` no Zenbook e `Super` (Windows) nos demais hosts.
 
 - `Mod+Enter`: terminal;
 - `Mod+R`: buscar aplicativo;
