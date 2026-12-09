@@ -14,7 +14,10 @@ let
   tailscaleAddrSources = [ "tailscale0" "lo" "docker0" "br-+" ];
 
   # Only containers and tailnet peers may open forwarded connections.
-  forwardSources = [ "tailscale0" "docker0" "br-+" ];
+  # rakazo-c+: Rakazo bot computers under SANDBOX_COMPUTER_EGRESS=restricted get bridges with
+  # this name (the egress ruleset in ~/rakazo-app/egress.yml keys on it); without it here their
+  # forwarded traffic is dropped and the computers have no internet at all.
+  forwardSources = [ "tailscale0" "docker0" "br-+" "rakazo-c+" ];
 
   forEach = list: f: lib.concatMapStrings f list;
 
