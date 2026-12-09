@@ -92,7 +92,7 @@ o proxy Driva com as configurações padrão, sem tema nem aliases de modelos. A
 ativação do Home Manager grava `ANTHROPIC_BASE_URL` e a chave de
 `~/.config/driva/proxy-key` no `env` de `~/.claude/settings.json`, então ele
 funciona também fora do Fish. O Fish limpa overrides antigos do proxy herdados
-pela sessão. OpenCode continua no proxy e Codex desabilitado;
+pela sessão. OpenCode e Codex também usam o proxy;
 o uso de proxy nos outros hosts é preservado.
 
 O Pi (`pi`) também abre usando o proxy da Driva e é instalado nos dois hosts.

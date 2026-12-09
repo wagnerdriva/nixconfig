@@ -7,8 +7,8 @@ let
   enablePi = agentProfile != "ryzen";
   # servidor-principal is the ai-server: its Claude Code keeps the defaults
   # and reaches the proxy from settings.json (see claudeSettings). OpenCode
-  # keeps the Driva proxy, and Codex stays on the other hosts.
-  enableCodex = hostName != "servidor-principal";
+  # keeps the Driva proxy, and Codex also uses the ai-server proxy.
+  enableCodex = true;
   useClaudeProxy = hostName != "servidor-principal";
 
   # Reuse Sol's Codex metadata for the proxy's separate 6.1 model ID. Fable's
@@ -197,7 +197,7 @@ let
       -c 'model_catalog_json="${codexCatalog}"' \
       -c 'service_tier="fast"' \
       -c 'check_for_update_on_startup=false' \
-      -c 'model_providers.driva_proxy.name="Driva VPN model proxy"' \
+      -c 'model_providers.driva_proxy.name="Driva ai-server model proxy"' \
       -c 'model_providers.driva_proxy.base_url="${drivaProxyUrl}/v1"' \
       -c 'model_providers.driva_proxy.wire_api="responses"' \
       -c 'model_providers.driva_proxy.env_key="DRIVA_PROXY_API_KEY"' \
@@ -248,7 +248,7 @@ let
     tui.theme = "nord";
     check_for_update_on_startup = false;
     model_providers.driva_proxy = {
-      name = "Driva VPN model proxy";
+      name = "Driva ai-server model proxy";
       base_url = "${drivaProxyUrl}/v1";
       wire_api = "responses";
       env_key = "DRIVA_PROXY_API_KEY";
